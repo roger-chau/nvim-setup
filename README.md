@@ -89,7 +89,8 @@ If `claude` isn't on Neovim's `PATH` (for example a local install at
 | `gd` `gy` `K` `grn` `gra` `grr` | Definition / type / hover / rename / code action / references |
 | `<leader>cf` | Format (also runs on save) |
 | `<leader>gg` `<leader>gs` `<leader>gl` | Lazygit / git status / git log |
-| `<leader>tt` | Floating terminal |
+| `<C-/>` or `<leader>tt` | Shell terminal at the bottom (`<C-/>` again hides it) |
+| `<leader>Q` | Quit everything, closing Claude and terminals (asks about unsaved files) |
 | `<leader>ut` | Toggle the transparent background |
 
 ## Layout

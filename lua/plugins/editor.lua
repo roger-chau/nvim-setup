@@ -4,6 +4,18 @@ return {
     "folke/snacks.nvim",
     lazy = false,
     priority = 900,
+    init = function()
+      -- <C-/> also hides the shell from inside it. Scoped to the shell terminal so
+      -- the Claude terminal still receives the key.
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "snacks_terminal",
+        callback = function(ev)
+          for _, lhs in ipairs({ "<C-/>", "<C-_>" }) do
+            vim.keymap.set("t", lhs, function() Snacks.terminal() end, { buffer = ev.buf, desc = "Hide terminal" })
+          end
+        end,
+      })
+    end,
     opts = {
       bigfile = { enabled = true },
       quickfile = { enabled = true },
@@ -28,7 +40,11 @@ return {
       { "<leader>gs", function() Snacks.picker.git_status() end, desc = "Git status" },
       { "<leader>gl", function() Snacks.picker.git_log() end, desc = "Git log" },
       { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
-      { "<leader>tt", function() Snacks.terminal() end, desc = "Terminal", mode = { "n", "t" } },
+      -- Shell in a bottom split. Normal mode only: a <leader> map in terminal mode
+      -- would hold back every Space typed into a terminal, including Claude's.
+      { "<leader>tt", function() Snacks.terminal() end, desc = "Terminal" },
+      { "<C-/>", function() Snacks.terminal() end, desc = "Terminal" },
+      { "<C-_>", function() Snacks.terminal() end, desc = "which_key_ignore" }, -- what some terminals send for <C-/>
     },
   },
 
