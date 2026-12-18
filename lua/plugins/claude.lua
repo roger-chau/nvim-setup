@@ -27,8 +27,8 @@ return {
       focus_after_send = true,
       terminal = {
         split_side = "right",
-        split_width_percentage = 0.38,
-        diff_split_width_percentage = 0.25, -- give the diff more room while reviewing
+        split_width_percentage = 0.30, -- share of the screen width
+        diff_split_width_percentage = 0.22, -- give the diff more room while reviewing
         provider = "snacks",
       },
       diff_opts = {
