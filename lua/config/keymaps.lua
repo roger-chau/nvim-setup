@@ -18,13 +18,9 @@ map("v", "K", ":m '<-2<cr>gv=gv", { desc = "Move selection up", silent = true })
 map("n", "<leader>xd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 map("n", "<leader>xq", vim.diagnostic.setqflist, { desc = "Diagnostics to quickfix" })
 
--- Alt+h/j/k/l moves between windows from anywhere, including from inside the
--- Claude terminal. Ctrl+h/j/k/l can't do that: the Claude prompt uses those keys
--- (backspace, newline, kill line, clear).
-for _, dir in ipairs({ "h", "j", "k", "l" }) do
-  map({ "n", "t" }, "<M-" .. dir .. ">", [[<C-\><C-n><C-w>]] .. dir, { desc = "Window " .. dir })
-end
-
--- Terminal: leave terminal mode with <C-\><C-n> (Neovim default) or <C-q>.
+-- Terminal: leave terminal mode with <C-q> (or Neovim's <C-\><C-n>), then use
+-- <C-h>/<C-l> to change window. The window keys can't be mapped in terminal mode
+-- directly: the Claude prompt uses Ctrl+h/j/k/l (backspace, newline, kill line,
+-- clear), and Alt is left free for tiling window managers such as GlazeWM.
 -- Plain <Esc> is deliberately left alone: the Claude CLI uses it to interrupt.
 map("t", "<C-q>", [[<C-\><C-n>]], { desc = "Leave terminal mode" })

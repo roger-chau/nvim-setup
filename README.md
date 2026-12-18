@@ -54,7 +54,8 @@ Leader is `<space>`. Press `<space>` and wait to see every mapping (which-key).
 | `<leader>aa` / `<leader>ad` | Accept / reject the proposed diff |
 | `<leader>aD` | Close all open diffs |
 | `<leader>am` | Pick the model |
-| `<M-h>` `<M-l>` (Alt) | Move between Claude and your code, from either side (also `<M-j>` / `<M-k>`) |
+| `<C-q>` then `<C-h>` | From Claude, back to your code |
+| `<C-l>` | From your code into Claude (typing mode starts automatically) |
 | `<C-q>` (in terminal) | Leave terminal mode. `<Esc>` is left for Claude, which uses it to interrupt |
 
 A typical loop:
