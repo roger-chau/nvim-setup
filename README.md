@@ -103,7 +103,7 @@ lua/plugins/lsp.lua       mason, LSP servers, conform formatting
 lua/plugins/completion.lua blink.cmp
 lua/plugins/treesitter.lua parsers, highlighting, folds
 lua/plugins/git.lua       gitsigns, diffview
-lua/plugins/ui.lua        tokyonight, lualine, which-key
+lua/plugins/ui.lua        catppuccin, lualine, which-key
 lazy-lock.json            pinned plugin versions
 ```
 
