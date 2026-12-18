@@ -23,7 +23,13 @@ return {
       input = { enabled = true },
       indent = { enabled = true },
       words = { enabled = true },
-      picker = { enabled = true },
+      picker = {
+        enabled = true,
+        sources = {
+          -- <leader>e sidebar: narrower than the default 40 columns.
+          explorer = { layout = { layout = { width = 28, min_width = 20 } } },
+        },
+      },
     },
     keys = {
       { "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart find files" },
