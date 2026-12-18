@@ -18,6 +18,9 @@ map("v", "K", ":m '<-2<cr>gv=gv", { desc = "Move selection up", silent = true })
 map("n", "<leader>xd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 map("n", "<leader>xq", vim.diagnostic.setqflist, { desc = "Diagnostics to quickfix" })
 
--- Terminal: leave terminal mode with <C-\><C-n> (Neovim default) or <C-q>.
+-- Terminal: leave terminal mode with <C-q> (or Neovim's <C-\><C-n>), then use
+-- <C-h>/<C-l> to change window. The window keys can't be mapped in terminal mode
+-- directly: the Claude prompt uses Ctrl+h/j/k/l (backspace, newline, kill line,
+-- clear), and Alt is left free for tiling window managers such as GlazeWM.
 -- Plain <Esc> is deliberately left alone: the Claude CLI uses it to interrupt.
 map("t", "<C-q>", [[<C-\><C-n>]], { desc = "Leave terminal mode" })

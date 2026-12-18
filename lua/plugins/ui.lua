@@ -1,13 +1,36 @@
 return {
   {
-    "folke/tokyonight.nvim",
+    "catppuccin/nvim",
+    name = "catppuccin",
     lazy = false,
     priority = 1000,
-    opts = { style = "night" },
+    opts = {
+      flavour = "mocha", -- latte (light), frappe, macchiato, mocha (darkest)
+      -- Let the terminal's background (and its opacity/blur) show through.
+      -- Toggle at runtime with <leader>ut.
+      transparent_background = true,
+      float = { transparent = true },
+      -- Themes installed plugins (snacks, blink, gitsigns, which-key, diffview, ...)
+      -- by detecting them through lazy.nvim.
+      auto_integrations = true,
+    },
     config = function(_, opts)
-      require("tokyonight").setup(opts)
-      vim.cmd.colorscheme("tokyonight")
+      require("catppuccin").setup(opts)
+      vim.cmd.colorscheme("catppuccin")
     end,
+    keys = {
+      {
+        "<leader>ut",
+        function()
+          local opts = require("lazy.core.config").plugins["catppuccin"].opts
+          opts.transparent_background = not opts.transparent_background
+          opts.float.transparent = opts.transparent_background
+          require("catppuccin").setup(opts)
+          vim.cmd.colorscheme("catppuccin")
+        end,
+        desc = "Toggle transparency",
+      },
+    },
   },
 
   {
@@ -22,10 +45,10 @@ return {
           local ok, cc = pcall(require, "claudecode")
           return ok and cc.is_claude_connected and cc.is_claude_connected()
         end,
-        color = { fg = "#d97757" },
+        color = { fg = "#fab387" },
       }
       return {
-        options = { globalstatus = true, theme = "tokyonight" },
+        options = { globalstatus = true, theme = "auto" },
         sections = {
           lualine_c = { { "filename", path = 1 } },
           lualine_x = { claude, "diagnostics", "filetype" },
@@ -45,6 +68,7 @@ return {
         { "<leader>g", group = "git" },
         { "<leader>h", group = "hunks" },
         { "<leader>c", group = "code" },
+        { "<leader>u", group = "ui" },
         { "<leader>x", group = "diagnostics" },
       },
     },

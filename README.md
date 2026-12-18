@@ -54,6 +54,8 @@ Leader is `<space>`. Press `<space>` and wait to see every mapping (which-key).
 | `<leader>aa` / `<leader>ad` | Accept / reject the proposed diff |
 | `<leader>aD` | Close all open diffs |
 | `<leader>am` | Pick the model |
+| `<C-q>` then `<C-h>` | From Claude, back to your code |
+| `<C-l>` | From your code into Claude (typing mode starts automatically) |
 | `<C-q>` (in terminal) | Leave terminal mode. `<Esc>` is left for Claude, which uses it to interrupt |
 
 A typical loop:
@@ -88,6 +90,7 @@ If `claude` isn't on Neovim's `PATH` (for example a local install at
 | `<leader>cf` | Format (also runs on save) |
 | `<leader>gg` `<leader>gs` `<leader>gl` | Lazygit / git status / git log |
 | `<leader>tt` | Floating terminal |
+| `<leader>ut` | Toggle the transparent background |
 
 ## Layout
 
@@ -103,9 +106,14 @@ lua/plugins/lsp.lua       mason, LSP servers, conform formatting
 lua/plugins/completion.lua blink.cmp
 lua/plugins/treesitter.lua parsers, highlighting, folds
 lua/plugins/git.lua       gitsigns, diffview
-lua/plugins/ui.lua        tokyonight, lualine, which-key
+lua/plugins/ui.lua        catppuccin, lualine, which-key
 lazy-lock.json            pinned plugin versions
 ```
+
+The background is transparent, so your terminal's own background shows through. For
+see-through windows, turn on opacity or acrylic in your terminal (in Windows Terminal:
+Settings → your profile → Appearance → Transparency). The Claude split's width is
+`split_width_percentage` in `lua/plugins/claude.lua`.
 
 Add language servers to `servers` at the top of `lua/plugins/lsp.lua`, or install
 them with `:Mason`. Any server Mason installs is enabled automatically. Add
