@@ -14,6 +14,12 @@ return {
     build = ":TSUpdate",
     config = function()
       local ts = require("nvim-treesitter")
+      -- On Windows the tree-sitter CLI looks for MSVC's cl.exe. If only gcc
+      -- (e.g. `scoop install gcc`) is present, point it there instead.
+      if vim.fn.has("win32") == 1 and not vim.env.CC
+        and vim.fn.executable("cl") == 0 and vim.fn.executable("gcc") == 1 then
+        vim.env.CC = "gcc"
+      end
       if vim.fn.executable("tree-sitter") == 1 then
         ts.install(ensure)
       else
