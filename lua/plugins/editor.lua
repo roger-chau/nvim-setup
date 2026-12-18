@@ -42,7 +42,19 @@ return {
       { "<leader>fk", function() Snacks.picker.keymaps() end, desc = "Keymaps" },
       { "<leader>fd", function() Snacks.picker.diagnostics() end, desc = "Diagnostics" },
       { "<leader>fn", function() Snacks.picker.notifications() end, desc = "Notifications" },
-      { "<leader>e", function() Snacks.explorer() end, desc = "Explorer" },
+      {
+        "<leader>e",
+        function()
+          -- Open the explorer; if it's open, jump to it; if you're in it, close it.
+          local explorer = Snacks.picker.get({ source = "explorer" })[1]
+          if explorer and not explorer:is_focused() then
+            explorer:focus()
+          else
+            Snacks.explorer()
+          end
+        end,
+        desc = "Explorer",
+      },
       { "<leader>gs", function() Snacks.picker.git_status() end, desc = "Git status" },
       { "<leader>gl", function() Snacks.picker.git_log() end, desc = "Git log" },
       { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },

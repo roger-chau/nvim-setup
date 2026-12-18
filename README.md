@@ -123,7 +123,7 @@ If `claude` isn't on Neovim's `PATH` (for example a local install at
 | --- | --- |
 | `<leader><space>` / `<leader>ff` / `<leader>fg` | Smart find / files / grep |
 | `<leader>fb` `<leader>fr` `<leader>fd` | Buffers / recent files / diagnostics |
-| `<leader>e`, `-` | File explorer / oil in the parent directory |
+| `<leader>e`, `-` | File explorer (opens it, jumps back to it, or closes it if you are in it) / oil in the parent directory |
 | `gd` `gy` `K` `grn` `gra` `grr` | Definition / type / hover / rename / code action / references |
 | `<leader>cf` | Format (also runs on save) |
 | `<leader>gg` `<leader>gs` `<leader>gl` | Lazygit / git status / git log |
