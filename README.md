@@ -39,6 +39,44 @@ NVIM_APPNAME=nvim-agent ~/src/nvim-setup/install.sh
 NVIM_APPNAME=nvim-agent nvim
 ```
 
+## Install on Windows (native)
+
+The bash installer is for Linux, macOS and WSL. On Windows, use PowerShell and
+[Scoop](https://scoop.sh), which has every dependency:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+```
+
+```powershell
+scoop bucket add extras
+scoop install neovim git ripgrep fd tree-sitter gcc nodejs lazygit
+```
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+```powershell
+git clone https://github.com/roger-chau/nvim-setup $HOME\src\nvim-setup
+& $HOME\src\nvim-setup\install.ps1
+```
+
+`install.ps1` checks dependencies, moves any existing `%LOCALAPPDATA%\nvim` to a
+`.bak` folder, links this repo there with a junction (no admin rights needed), and
+installs plugins. `-Check` only checks.
+
+Notes:
+- Run `claude` once in a terminal to sign in before using it from Neovim. If it
+  can't find Git Bash, set `CLAUDE_CODE_GIT_BASH_PATH` to
+  `%USERPROFILE%\scoop\apps\git\current\bin\bash.exe`.
+- Syntax parsers are compiled with `gcc` when Microsoft's `cl.exe` isn't
+  installed. If `:checkhealth nvim-treesitter` still reports build errors, install
+  the Visual Studio Build Tools with the "Desktop development with C++" workload.
+- The `Ctrl+/` terminal opens `cmd.exe`, Neovim's default shell on Windows.
+- WSL and Windows each need their own clone; don't point one at the other's files.
+
 ## The agent workflow
 
 Leader is `<space>`. Press `<space>` and wait to see every mapping (which-key).
@@ -85,7 +123,7 @@ If `claude` isn't on Neovim's `PATH` (for example a local install at
 | --- | --- |
 | `<leader><space>` / `<leader>ff` / `<leader>fg` | Smart find / files / grep |
 | `<leader>fb` `<leader>fr` `<leader>fd` | Buffers / recent files / diagnostics |
-| `<leader>e`, `-` | File explorer / oil in the parent directory |
+| `<leader>e`, `-` | File explorer (opens it, jumps back to it, or closes it if you are in it) / oil in the parent directory |
 | `gd` `gy` `K` `grn` `gra` `grr` | Definition / type / hover / rename / code action / references |
 | `<leader>cf` | Format (also runs on save) |
 | `<leader>gg` `<leader>gs` `<leader>gl` | Lazygit / git status / git log |
@@ -116,6 +154,7 @@ see-through windows, turn on opacity or acrylic in your terminal (in Windows Ter
 Settings → your profile → Appearance → Transparency). The Claude split's width is
 `split_width_percentage` in `lua/plugins/claude.lua`.
 
-Add language servers to `servers` at the top of `lua/plugins/lsp.lua`, or install
+Lua and Bash (bash-language-server with ShellCheck, formatted by shfmt) are set up
+out of the box; Mason installs them on first start. Add language servers to `servers` at the top of `lua/plugins/lsp.lua`, or install
 them with `:Mason`. Any server Mason installs is enabled automatically. Add
 parsers to `ensure` in `lua/plugins/treesitter.lua`.

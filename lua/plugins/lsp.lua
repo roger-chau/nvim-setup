@@ -2,7 +2,14 @@
 --   K hover, grn rename, gra code action, grr references, gri implementation,
 --   gO document symbols, <C-s> signature help (insert).
 -- Diagnostics from these servers are also what Claude sees through the IDE bridge.
-local servers = { "lua_ls" } -- add more: "pyright", "ts_ls", "rust_analyzer", "gopls", ...
+local servers = {
+  "lua_ls",
+  "bashls", -- bash-language-server; reports ShellCheck warnings when shellcheck is installed
+  -- add more: "pyright", "ts_ls", "rust_analyzer", "gopls", ...
+}
+
+-- Non-LSP tools Mason installs: linters and formatters used by the servers and conform.
+local tools = { "shellcheck", "shfmt", "stylua" }
 
 return {
   { "mason-org/mason.nvim", cmd = "Mason", opts = {} },
@@ -20,6 +27,18 @@ return {
       })
       -- Installs the servers above and enables every Mason-installed server.
       require("mason-lspconfig").setup({ ensure_installed = servers })
+
+      local registry = require("mason-registry")
+      registry.refresh(function()
+        for _, name in ipairs(tools) do
+          if registry.has_package(name) then
+            local pkg = registry.get_package(name)
+            if not pkg:is_installed() and not pkg:is_installing() then
+              pkg:install()
+            end
+          end
+        end
+      end)
     end,
   },
 
@@ -65,8 +84,15 @@ return {
     opts = {
       formatters_by_ft = {
         lua = { "stylua" },
+        sh = { "shfmt" },
+        bash = { "shfmt" },
         -- python = { "ruff_format" },
         -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      },
+      formatters = {
+        -- 2-space indent to match this config. Passing a flag makes shfmt ignore
+        -- .editorconfig; drop this to use shfmt's default (tabs/.editorconfig).
+        shfmt = { prepend_args = { "-i", "2" } },
       },
       format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
     },
