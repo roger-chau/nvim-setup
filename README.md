@@ -126,6 +126,7 @@ If `claude` isn't on Neovim's `PATH` (for example a local install at
 | `<leader>e`, `-` | File explorer (opens it, jumps back to it, or closes it if you are in it) / oil in the parent directory |
 | `gd` `gy` `K` `grn` `gra` `grr` | Definition / type / hover / rename / code action / references |
 | `<leader>cf` | Format (also runs on save) |
+| `<Tab>` / `<S-Tab>`, then `<CR>` | Completion: move through suggestions, accept with Enter (`<C-e>` closes the list) |
 | `<leader>gg` `<leader>gs` `<leader>gl` | Lazygit / git status / git log |
 | `<C-/>` or `<leader>tt` | Shell terminal at the bottom (`<C-/>` again hides it) |
 | `<leader>Q` | Quit everything, closing Claude and terminals (asks about unsaved files) |
