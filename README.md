@@ -154,6 +154,7 @@ see-through windows, turn on opacity or acrylic in your terminal (in Windows Ter
 Settings → your profile → Appearance → Transparency). The Claude split's width is
 `split_width_percentage` in `lua/plugins/claude.lua`.
 
-Add language servers to `servers` at the top of `lua/plugins/lsp.lua`, or install
+Lua and Bash (bash-language-server with ShellCheck, formatted by shfmt) are set up
+out of the box; Mason installs them on first start. Add language servers to `servers` at the top of `lua/plugins/lsp.lua`, or install
 them with `:Mason`. Any server Mason installs is enabled automatically. Add
 parsers to `ensure` in `lua/plugins/treesitter.lua`.
